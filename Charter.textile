@@ -1,0 +1,27 @@
+Relatório de Sessão
+Inspirado no artigo de John Bach sobre Session-Based Test Management (2001)
+
+Data e Hora do Início	Nome do Testador	Módulo
+02 de maio de 2026 12:30 PM	Jerusa de Souza	Login
+
+Test Charter:
+Explore a Funcionalidade de Login representante DEV
+Código de usuário
+
+Tamanho da Sessão:
+25 minutos
+
+Notas*:
+	(I) Coloquei o Código de usuário e a senha correta e consegui realizar o login com sucesso;
+	(I) Coloquei o Código de usuário e a senha incorreta e não consegui fazer o login e apresentou a mensagem de erro como era o esperado;
+	(I) Cliquei em “Sair” e fez o logout corretamente.
+
+(*) Podem ser (I)nformações ou (R)iscos.
+
+Defeitos:
+1.	O sistema manteve o usuário autenticado mesmo após fechar e reabrir o navegador;
+
+Perguntas:
+1.	Ao fechar a página os dados de login não deveriam ser excluídos?
+
+
