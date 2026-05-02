@@ -1,18 +1,19 @@
-Planos de Teste por User Story
-Objetivo
+**Planos de Teste por User Story**
+
+**Objetivo**
 Este documento organiza planos de teste funcionais para cada User Story da API de cadastro da autoescola. O foco e validar o comportamento esperado dos endpoints conforme as regras de negocio atualmente implementadas.
 
-Ambiente base
+**Ambiente base**
 API em execucao local
 massa inicial carregada em memoria
 usuario padrao disponivel para autenticacao
 acesso aos endpoints REST e a documentacao Swagger
-US01 - Login do gestor
+
+**US01 - Login do gestor**
 Objetivo do teste
 Validar que o endpoint de autenticacao aceita credenciais validas e rejeita credenciais invalidas ou incompletas.
 
-Pre-condicoes
-
+Pré-condições:
 API iniciada
 usuario padrao cadastrado em memoria
 Cenarios de teste
@@ -24,6 +25,7 @@ enviar POST /login com username e password validos
 Resultado esperado:
 resposta 200
 retorno com message, token e user
+
 CT01.02 - Login com senha invalida
 
 Passos:
@@ -31,6 +33,7 @@ enviar POST /login com username valido e password incorreta
 Resultado esperado:
 resposta 401
 mensagem Credenciais invalidas.
+
 CT01.03 - Login sem username
 
 Passos:
@@ -38,6 +41,7 @@ enviar POST /login sem o campo username
 Resultado esperado:
 resposta 400
 mensagem indicando obrigatoriedade dos campos
+
 CT01.04 - Login sem password
 
 Passos:
@@ -45,7 +49,8 @@ enviar POST /login sem o campo password
 Resultado esperado:
 resposta 400
 mensagem indicando obrigatoriedade dos campos
-US02 - Cadastro de gasto
+
+**US02 - Cadastro de gasto**
 Objetivo do teste
 Validar que a API cadastra gastos com dados obrigatorios, gera identificador sequencial e trata corretamente entradas invalidas.
 
@@ -70,6 +75,7 @@ enviar POST /gastos sem descricao
 Resultado esperado:
 resposta 201
 campo descricao retornado como string vazia
+
 CT02.03 - Cadastro sem veiculoId
 
 Passos:
@@ -77,6 +83,7 @@ enviar POST /gastos sem veiculoId
 Resultado esperado:
 resposta 400
 mensagem informando campos obrigatorios
+
 CT02.04 - Cadastro sem tipo
 
 Passos:
@@ -84,6 +91,7 @@ enviar POST /gastos sem tipo
 Resultado esperado:
 resposta 400
 mensagem informando campos obrigatorios
+
 CT02.05 - Cadastro com valor nao numerico
 
 Passos:
@@ -91,7 +99,8 @@ enviar POST /gastos com valor como texto
 Resultado esperado:
 resposta 400
 mensagem informando campos obrigatorios ou tipo invalido
-US03 - Listagem de gastos
+
+**US03 - Listagem de gastos**
 Objetivo do teste
 Validar que a API lista os gastos existentes com a estrutura correta.
 
@@ -109,6 +118,7 @@ Resultado esperado:
 resposta 200
 corpo em formato de lista
 cada item contem id, veiculoId, tipo, valor, data e descricao
+
 CT03.02 - Listagem apos novo cadastro
 
 Passos:
@@ -117,7 +127,8 @@ enviar GET /gastos
 Resultado esperado:
 resposta 200
 lista contem o novo gasto cadastrado
-US04 - Consulta de gasto por ID
+
+**US04 - Consulta de gasto por ID**
 Objetivo do teste
 Validar que a API retorna o gasto correto por identificador e responde adequadamente quando o registro nao existe.
 
@@ -134,6 +145,7 @@ enviar GET /gastos/{id} com um id valido
 Resultado esperado:
 resposta 200
 retorno do gasto correspondente ao identificador solicitado
+
 CT04.02 - Consulta de gasto inexistente
 
 Passos:
@@ -141,7 +153,8 @@ enviar GET /gastos/{id} com um id nao cadastrado
 Resultado esperado:
 resposta 404
 mensagem Gasto nao encontrado.
-US05 - Atualizacao de gasto
+
+**US05 - Atualizacao de gasto**
 Objetivo do teste
 Validar que a API atualiza parcialmente um gasto existente e nao altera registros inexistentes.
 
@@ -166,6 +179,7 @@ enviar PUT /gastos/{id} com todos os campos editaveis
 Resultado esperado:
 resposta 200
 retorno com todos os campos atualizados
+
 CT05.03 - Atualizacao de gasto inexistente
 
 Passos:
@@ -173,7 +187,8 @@ enviar PUT /gastos/{id} com um id nao cadastrado
 Resultado esperado:
 resposta 404
 mensagem Gasto nao encontrado.
-US06 - Exclusao de gasto
+
+**US06 - Exclusao de gasto**
 Objetivo do teste
 Validar que a API exclui um gasto existente e retorna erro para exclusoes de registros inexistentes.
 
@@ -191,6 +206,7 @@ consultar o mesmo id apos a exclusao
 Resultado esperado:
 exclusao responde 204
 consulta posterior responde 404
+
 CT06.02 - Exclusao de gasto inexistente
 
 Passos:
@@ -198,7 +214,8 @@ enviar DELETE /gastos/{id} com identificador nao cadastrado
 Resultado esperado:
 resposta 404
 mensagem Gasto nao encontrado.
-US07 - Filtro de gastos por veiculo e tipo
+
+**US07 - Filtro de gastos por veiculo e tipo**
 Objetivo do teste
 Validar que os filtros opcionais da listagem retornam somente os gastos aderentes aos criterios informados.
 
@@ -222,6 +239,7 @@ enviar GET /gastos?tipo=combustivel
 Resultado esperado:
 resposta 200
 todos os itens retornados possuem tipo igual ao filtro
+
 CT07.03 - Filtrar por veiculo e tipo
 
 Passos:
@@ -229,7 +247,8 @@ enviar GET /gastos?veiculoId=CAR-001&tipo=combustivel
 Resultado esperado:
 resposta 200
 todos os itens retornados atendem simultaneamente aos dois filtros
-US08 - Acesso a documentacao Swagger
+
+**US08 - Acesso a documentacao Swagger**
 Objetivo do teste
 Validar que a documentacao Swagger esta acessivel e representa os principais endpoints da API.
 
@@ -245,6 +264,7 @@ Passos:
 abrir /api-docs
 Resultado esperado:
 documentacao carregada com sucesso
+
 CT08.02 - Validar documentacao do login
 
 Passos:
@@ -253,6 +273,7 @@ Resultado esperado:
 endpoint presente
 exemplo de requisicao disponivel
 respostas de sucesso e erro documentadas
+
 CT08.03 - Validar documentacao de gastos
 
 Passos:
@@ -260,7 +281,8 @@ localizar os endpoints de /gastos na documentacao
 Resultado esperado:
 endpoints de listagem, cadastro, consulta, atualizacao e exclusao presentes
 exemplos de payload disponiveis ao menos para cadastro
-Observacoes finais
+
+**Observacoes finais**
 Os planos de teste acima refletem o comportamento atual da API.
 Como os dados estao em memoria, o ambiente deve ser resetado antes de cada execucao de teste para manter previsibilidade.
 Hoje nao existem testes de autorizacao nos endpoints de gastos, porque a implementacao atual nao exige token nesses endpoints.
