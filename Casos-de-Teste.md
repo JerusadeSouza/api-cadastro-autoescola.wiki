@@ -9,283 +9,7 @@ massa inicial carregada em memoria
 usuario padrao disponivel para autenticacao
 acesso aos endpoints REST e a documentacao Swagger
 
-**US01 - Login do gestor**
-Objetivo do teste
-Validar que o endpoint de autenticacao aceita credenciais validas e rejeita credenciais invalidas ou incompletas.
 
-Pré-condições:
-API iniciada
-usuario padrao cadastrado em memoria
-Cenarios de teste
-
-CT01.01 - Login com credenciais validas
-
-Passos:
-enviar POST /login com username e password validos
-Resultado esperado:
-resposta 200
-retorno com message, token e user
-
-CT01.02 - Login com senha invalida
-
-Passos:
-enviar POST /login com username valido e password incorreta
-Resultado esperado:
-resposta 401
-mensagem Credenciais invalidas.
-
-CT01.03 - Login sem username
-
-Passos:
-enviar POST /login sem o campo username
-Resultado esperado:
-resposta 400
-mensagem indicando obrigatoriedade dos campos
-
-CT01.04 - Login sem password
-
-Passos:
-enviar POST /login sem o campo password
-Resultado esperado:
-resposta 400
-mensagem indicando obrigatoriedade dos campos
-
-**US02 - Cadastro de gasto**
-Objetivo do teste
-Validar que a API cadastra gastos com dados obrigatorios, gera identificador sequencial e trata corretamente entradas invalidas.
-
-Pre-condicoes
-
-API iniciada
-base em memoria com pelo menos um gasto existente
-Cenarios de teste
-
-CT02.01 - Cadastro valido de gasto
-
-Passos:
-enviar POST /gastos com veiculoId, tipo, valor, data e descricao
-Resultado esperado:
-resposta 201
-retorno do gasto criado com id numerico
-dados retornados iguais aos enviados
-CT02.02 - Cadastro sem descricao
-
-Passos:
-enviar POST /gastos sem descricao
-Resultado esperado:
-resposta 201
-campo descricao retornado como string vazia
-
-CT02.03 - Cadastro sem veiculoId
-
-Passos:
-enviar POST /gastos sem veiculoId
-Resultado esperado:
-resposta 400
-mensagem informando campos obrigatorios
-
-CT02.04 - Cadastro sem tipo
-
-Passos:
-enviar POST /gastos sem tipo
-Resultado esperado:
-resposta 400
-mensagem informando campos obrigatorios
-
-CT02.05 - Cadastro com valor nao numerico
-
-Passos:
-enviar POST /gastos com valor como texto
-Resultado esperado:
-resposta 400
-mensagem informando campos obrigatorios ou tipo invalido
-
-**US03 - Listagem de gastos**
-Objetivo do teste
-Validar que a API lista os gastos existentes com a estrutura correta.
-
-Pre-condicoes
-
-API iniciada
-base com gastos cadastrados
-Cenarios de teste
-
-CT03.01 - Listagem de todos os gastos
-
-Passos:
-enviar GET /gastos
-Resultado esperado:
-resposta 200
-corpo em formato de lista
-cada item contem id, veiculoId, tipo, valor, data e descricao
-
-CT03.02 - Listagem apos novo cadastro
-
-Passos:
-cadastrar um novo gasto
-enviar GET /gastos
-Resultado esperado:
-resposta 200
-lista contem o novo gasto cadastrado
-
-**US04 - Consulta de gasto por ID**
-Objetivo do teste
-Validar que a API retorna o gasto correto por identificador e responde adequadamente quando o registro nao existe.
-
-Pre-condicoes
-
-API iniciada
-existencia de ao menos um gasto com id conhecido
-Cenarios de teste
-
-CT04.01 - Consulta de gasto existente
-
-Passos:
-enviar GET /gastos/{id} com um id valido
-Resultado esperado:
-resposta 200
-retorno do gasto correspondente ao identificador solicitado
-
-CT04.02 - Consulta de gasto inexistente
-
-Passos:
-enviar GET /gastos/{id} com um id nao cadastrado
-Resultado esperado:
-resposta 404
-mensagem Gasto nao encontrado.
-
-**US05 - Atualizacao de gasto**
-Objetivo do teste
-Validar que a API atualiza parcialmente um gasto existente e nao altera registros inexistentes.
-
-Pre-condicoes
-
-API iniciada
-existencia de gasto previamente cadastrado
-Cenarios de teste
-
-CT05.01 - Atualizacao parcial de valor e descricao
-
-Passos:
-enviar PUT /gastos/{id} com novos valores para valor e descricao
-Resultado esperado:
-resposta 200
-campos enviados atualizados
-campos nao enviados preservados
-CT05.02 - Atualizacao completa do gasto
-
-Passos:
-enviar PUT /gastos/{id} com todos os campos editaveis
-Resultado esperado:
-resposta 200
-retorno com todos os campos atualizados
-
-CT05.03 - Atualizacao de gasto inexistente
-
-Passos:
-enviar PUT /gastos/{id} com um id nao cadastrado
-Resultado esperado:
-resposta 404
-mensagem Gasto nao encontrado.
-
-**US06 - Exclusao de gasto**
-Objetivo do teste
-Validar que a API exclui um gasto existente e retorna erro para exclusoes de registros inexistentes.
-
-Pre-condicoes
-
-API iniciada
-existencia de gasto previamente cadastrado
-Cenarios de teste
-
-CT06.01 - Exclusao de gasto existente
-
-Passos:
-enviar DELETE /gastos/{id} para um gasto existente
-consultar o mesmo id apos a exclusao
-Resultado esperado:
-exclusao responde 204
-consulta posterior responde 404
-
-CT06.02 - Exclusao de gasto inexistente
-
-Passos:
-enviar DELETE /gastos/{id} com identificador nao cadastrado
-Resultado esperado:
-resposta 404
-mensagem Gasto nao encontrado.
-
-**US07 - Filtro de gastos por veiculo e tipo**
-Objetivo do teste
-Validar que os filtros opcionais da listagem retornam somente os gastos aderentes aos criterios informados.
-
-Pre-condicoes
-
-API iniciada
-base com gastos de mais de um veiculo e mais de um tipo
-Cenarios de teste
-
-CT07.01 - Filtrar por veiculo
-
-Passos:
-enviar GET /gastos?veiculoId=CAR-001
-Resultado esperado:
-resposta 200
-todos os itens retornados possuem veiculoId igual ao filtro
-CT07.02 - Filtrar por tipo
-
-Passos:
-enviar GET /gastos?tipo=combustivel
-Resultado esperado:
-resposta 200
-todos os itens retornados possuem tipo igual ao filtro
-
-CT07.03 - Filtrar por veiculo e tipo
-
-Passos:
-enviar GET /gastos?veiculoId=CAR-001&tipo=combustivel
-Resultado esperado:
-resposta 200
-todos os itens retornados atendem simultaneamente aos dois filtros
-
-**US08 - Acesso a documentacao Swagger**
-Objetivo do teste
-Validar que a documentacao Swagger esta acessivel e representa os principais endpoints da API.
-
-Pre-condicoes
-
-API iniciada
-rota de documentacao habilitada
-Cenarios de teste
-
-CT08.01 - Acesso a pagina Swagger
-
-Passos:
-abrir /api-docs
-Resultado esperado:
-documentacao carregada com sucesso
-
-CT08.02 - Validar documentacao do login
-
-Passos:
-localizar o endpoint POST /login na documentacao
-Resultado esperado:
-endpoint presente
-exemplo de requisicao disponivel
-respostas de sucesso e erro documentadas
-
-CT08.03 - Validar documentacao de gastos
-
-Passos:
-localizar os endpoints de /gastos na documentacao
-Resultado esperado:
-endpoints de listagem, cadastro, consulta, atualizacao e exclusao presentes
-exemplos de payload disponiveis ao menos para cadastro
-
-**Observacoes finais**
-Os planos de teste acima refletem o comportamento atual da API.
-Como os dados estao em memoria, o ambiente deve ser resetado antes de cada execucao de teste para manter previsibilidade.
-Hoje nao existem testes de autorizacao nos endpoints de gastos, porque a implementacao atual nao exige token nesses endpoints.
 
 ## Caso de Teste
 
@@ -316,3 +40,777 @@ AUT-3 - Cadastrar gasto de veículo
 **Pós-Condições**  
 - Endpoint `POST /gastos` disponível para uso
 - Fluxo de cadastro pronto para integração com validações e persistência
+
+## Caso de Teste
+
+**ID**  
+AUT-11
+
+**Título**  
+Validar campos obrigatórios do gasto
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-3 - Cadastrar gasto de veículo
+
+**Pré-Condições**  
+- Endpoint `POST /gastos` implementado
+- Ambiente preparado para envio de requisições HTTP
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar requisição sem o campo `veiculoId` | A API deve retornar status `400` |
+| Passo 2 | Enviar requisição sem um dos campos obrigatórios `tipo`, `valor` ou `data` | A API deve retornar status `400` |
+| Passo 3 | Validar a resposta de erro | A resposta deve informar de forma clara quais campos são obrigatórios |
+
+**Pós-Condições**  
+- Cadastro protegido contra payload inválido ou incompleto
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-12
+
+**Título**  
+Persistir novo gasto na base em memória
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-3 - Cadastrar gasto de veículo
+
+**Pré-Condições**  
+- Endpoint `POST /gastos` implementado
+- Validações de entrada disponíveis
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar payload válido para cadastro de gasto | O sistema deve aceitar a requisição |
+| Passo 2 | Persistir o registro na base em memória | O gasto deve ser salvo na coleção atual |
+| Passo 3 | Validar a resposta da criação | A API deve retornar o objeto criado com identificador único |
+
+**Pós-Condições**  
+- Novo gasto disponível para consulta e listagem
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-13
+
+**Título**  
+Criar testes funcionais do cadastro de gasto
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-3 - Cadastrar gasto de veículo
+
+**Pré-Condições**  
+- Fluxo de cadastro implementado
+- Ambiente de testes configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar teste para cadastro com payload válido | O teste deve validar retorno `201` |
+| Passo 2 | Criar teste para cadastro com payload inválido | O teste deve validar retorno `400` |
+| Passo 3 | Executar a suíte de testes | Os testes devem passar com reset correto do estado |
+
+**Pós-Condições**  
+- Cobertura funcional do cadastro disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-14
+
+**Título**  
+Documentar cadastro de gasto no Swagger
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-3, AUT-9
+
+**Pré-Condições**  
+- Endpoint `POST /gastos` implementado
+- Swagger configurado no projeto
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Documentar o payload de entrada do endpoint `POST /gastos` | Os campos do cadastro devem aparecer no Swagger |
+| Passo 2 | Documentar a resposta de sucesso | A resposta `201` deve estar descrita corretamente |
+| Passo 3 | Documentar cenários de erro | A documentação deve exibir o retorno `400` com exemplo |
+
+**Pós-Condições**  
+- Cadastro de gasto documentado para uso e integração
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-15
+
+**Título**  
+Implementar endpoint `POST /login`
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-2 - Realizar login na aplicação
+
+**Pré-Condições**  
+- API em execução
+- Estrutura de rotas disponível
+- Controller de autenticação disponível
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar a rota `POST /login` | O endpoint deve ser configurado corretamente |
+| Passo 2 | Direcionar a requisição para o controller de autenticação | O fluxo de login deve estar conectado |
+| Passo 3 | Enviar requisição válida com credenciais | A API deve retornar status `200` |
+
+**Pós-Condições**  
+- Endpoint de login disponível para uso
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-16
+
+**Título**  
+Validar credenciais obrigatórias no login
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-2 - Realizar login na aplicação
+
+**Pré-Condições**  
+- Endpoint `POST /login` implementado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar login sem `username` | A API deve retornar status `400` |
+| Passo 2 | Enviar login sem `password` | A API deve retornar status `400` |
+| Passo 3 | Validar a resposta de erro | A mensagem deve indicar ausência de campos obrigatórios |
+
+**Pós-Condições**  
+- Login protegido contra payload incompleto
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-17
+
+**Título**  
+Validar autenticação e gerar token
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-2 - Realizar login na aplicação
+
+**Pré-Condições**  
+- Endpoint de login implementado
+- Base de usuários disponível
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar credenciais válidas | A API deve retornar status `200` e um token |
+| Passo 2 | Enviar credenciais inválidas | A API deve retornar status `401` |
+| Passo 3 | Validar os dados retornados do usuário | A resposta deve conter os dados esperados do usuário autenticado |
+
+**Pós-Condições**  
+- Fluxo de autenticação funcional
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-18
+
+**Título**  
+Criar testes funcionais do login
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-2 - Realizar login na aplicação
+
+**Pré-Condições**  
+- Fluxo de login implementado
+- Ambiente de testes configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar teste para login com sucesso | O teste deve validar retorno `200` e token |
+| Passo 2 | Criar teste para credenciais inválidas | O teste deve validar retorno `401` |
+| Passo 3 | Criar teste para payload incompleto | O teste deve validar retorno `400` |
+
+**Pós-Condições**  
+- Cobertura funcional do login disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-19
+
+**Título**  
+Implementar filtro por `veiculoId` em `GET /gastos`
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-8 - Filtrar gastos por veículo e tipo
+
+**Pré-Condições**  
+- Endpoint `GET /gastos` implementado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar consulta com parâmetro `veiculoId` | A API deve receber corretamente o parâmetro |
+| Passo 2 | Aplicar o filtro na listagem | A resposta deve conter apenas gastos do veículo informado |
+| Passo 3 | Executar consulta sem filtro | A listagem original deve continuar funcionando |
+
+**Pós-Condições**  
+- Filtro por veículo disponível para consulta
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-20
+
+**Título**  
+Implementar filtro por `tipo` em `GET /gastos`
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-8 - Filtrar gastos por veículo e tipo
+
+**Pré-Condições**  
+- Endpoint `GET /gastos` implementado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar consulta com parâmetro `tipo` | A API deve receber corretamente o parâmetro |
+| Passo 2 | Aplicar o filtro na listagem | A resposta deve conter apenas gastos do tipo informado |
+| Passo 3 | Executar consulta sem filtro | A listagem original deve continuar funcionando |
+
+**Pós-Condições**  
+- Filtro por tipo disponível para consulta
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-21
+
+**Título**  
+Permitir combinação de filtros na listagem
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-8 - Filtrar gastos por veículo e tipo
+
+**Pré-Condições**  
+- Filtros por `veiculoId` e `tipo` implementados
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar consulta com `veiculoId` e `tipo` | A API deve receber ambos os parâmetros |
+| Passo 2 | Aplicar os dois filtros ao mesmo tempo | A resposta deve conter apenas registros compatíveis com ambos |
+| Passo 3 | Validar comportamento com apenas um filtro | A API deve continuar retornando resultados corretos |
+
+**Pós-Condições**  
+- Filtros compostos disponíveis na listagem
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-22
+
+**Título**  
+Criar testes funcionais dos filtros de gastos
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-8 - Filtrar gastos por veículo e tipo
+
+**Pré-Condições**  
+- Filtros implementados
+- Ambiente de testes configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar teste para filtro por `veiculoId` | O teste deve validar o retorno correto da lista |
+| Passo 2 | Criar teste para filtro por `tipo` | O teste deve validar o retorno correto da lista |
+| Passo 3 | Criar teste para combinação de filtros | O teste deve validar a interseção correta dos resultados |
+
+**Pós-Condições**  
+- Cobertura funcional dos filtros disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-23
+
+**Título**  
+Documentar filtros de gastos no Swagger
+
+**Prioridade**  
+Baixa
+
+**Rastreabilidade**  
+AUT-8, AUT-9
+
+**Pré-Condições**  
+- Filtros implementados
+- Swagger configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Documentar o parâmetro `veiculoId` | O Swagger deve exibir o parâmetro na consulta |
+| Passo 2 | Documentar o parâmetro `tipo` | O Swagger deve exibir o parâmetro na consulta |
+| Passo 3 | Incluir exemplos com e sem filtros | A documentação deve mostrar o uso esperado da funcionalidade |
+
+**Pós-Condições**  
+- Consumidores da API conseguem usar os filtros com apoio da documentação
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-24
+
+**Título**  
+Implementar endpoint `GET /gastos/{id}`
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-4 - Consultar gasto por identificador
+
+**Pré-Condições**  
+- API em execução
+- Estrutura de rotas disponível
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar a rota `GET /gastos/{id}` | O endpoint deve ser configurado corretamente |
+| Passo 2 | Encaminhar a consulta ao controller responsável | A busca do gasto por identificador deve ser realizada |
+| Passo 3 | Consultar um gasto existente | A API deve retornar status `200` com os dados do gasto |
+
+**Pós-Condições**  
+- Consulta individual por ID disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-25
+
+**Título**  
+Validar busca de gasto inexistente por id
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-4 - Consultar gasto por identificador
+
+**Pré-Condições**  
+- Endpoint `GET /gastos/{id}` implementado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Consultar um ID inexistente | O sistema não deve localizar o registro |
+| Passo 2 | Validar o status HTTP retornado | A API deve retornar `404` |
+| Passo 3 | Validar a mensagem de erro | A resposta deve indicar claramente que o gasto não foi encontrado |
+
+**Pós-Condições**  
+- Regra de erro consistente para consulta inexistente
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-26
+
+**Título**  
+Criar testes funcionais da consulta de gasto por id
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-4 - Consultar gasto por identificador
+
+**Pré-Condições**  
+- Consulta por ID implementada
+- Ambiente de testes configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar teste para ID existente | O teste deve validar retorno `200` |
+| Passo 2 | Criar teste para ID inexistente | O teste deve validar retorno `404` |
+| Passo 3 | Executar a suíte de testes | Os testes devem passar com isolamento do estado |
+
+**Pós-Condições**  
+- Cobertura funcional da consulta por ID disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-27
+
+**Título**  
+Implementar endpoint `PUT /gastos/{id}`
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-5 - Atualizar gasto existente
+
+**Pré-Condições**  
+- API em execução
+- Estrutura de rotas disponível
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar a rota `PUT /gastos/{id}` | O endpoint deve ser configurado corretamente |
+| Passo 2 | Encaminhar a requisição ao controller responsável | O fluxo de atualização deve estar integrado |
+| Passo 3 | Enviar payload válido para atualização | A API deve retornar status `200` |
+
+**Pós-Condições**  
+- Endpoint de atualização disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-28
+
+**Título**  
+Atualizar dados de gasto existente
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-5 - Atualizar gasto existente
+
+**Pré-Condições**  
+- Endpoint `PUT /gastos/{id}` implementado
+- Registro existente na base
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar alteração parcial ou total de um gasto existente | O sistema deve aceitar os campos enviados |
+| Passo 2 | Persistir as alterações na base | Os novos valores devem ser salvos corretamente |
+| Passo 3 | Validar a resposta | A API deve retornar o objeto atualizado |
+
+**Pós-Condições**  
+- Gasto atualizado disponível para nova consulta
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-29
+
+**Título**  
+Validar atualização de gasto inexistente
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-5 - Atualizar gasto existente
+
+**Pré-Condições**  
+- Fluxo de atualização implementado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar atualização para ID inexistente | O sistema não deve localizar o registro |
+| Passo 2 | Validar o status HTTP retornado | A API deve retornar `404` |
+| Passo 3 | Confirmar integridade da base | Nenhum dado existente deve ser alterado |
+
+**Pós-Condições**  
+- Regra de erro consistente para atualização inexistente
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-30
+
+**Título**  
+Criar testes funcionais da atualização de gasto
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-5 - Atualizar gasto existente
+
+**Pré-Condições**  
+- Atualização implementada
+- Ambiente de testes configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar teste de atualização com sucesso | O teste deve validar retorno `200` |
+| Passo 2 | Criar teste para atualização de item inexistente | O teste deve validar retorno `404` |
+| Passo 3 | Validar os campos atualizados | O teste deve confirmar os novos valores retornados |
+
+**Pós-Condições**  
+- Cobertura funcional da atualização disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-31
+
+**Título**  
+Implementar endpoint `DELETE /gastos/{id}`
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-6 - Excluir gasto existente
+
+**Pré-Condições**  
+- API em execução
+- Estrutura de rotas disponível
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar a rota `DELETE /gastos/{id}` | O endpoint deve ser configurado corretamente |
+| Passo 2 | Encaminhar a requisição ao controller responsável | O fluxo de exclusão deve estar integrado |
+| Passo 3 | Excluir um registro existente | A API deve retornar status `204` |
+
+**Pós-Condições**  
+- Endpoint de exclusão disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-32
+
+**Título**  
+Remover gasto existente da base
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-6 - Excluir gasto existente
+
+**Pré-Condições**  
+- Endpoint `DELETE /gastos/{id}` implementado
+- Registro existente na base
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Identificar um gasto existente para exclusão | O registro deve estar disponível na base |
+| Passo 2 | Executar a exclusão do registro | O item deve ser removido da coleção |
+| Passo 3 | Tentar consultar o item excluído | O sistema não deve mais encontrar o registro |
+
+**Pós-Condições**  
+- Base atualizada sem o registro removido
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-33
+
+**Título**  
+Validar exclusão de gasto inexistente
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-6 - Excluir gasto existente
+
+**Pré-Condições**  
+- Fluxo de exclusão implementado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Enviar exclusão para um ID inexistente | O sistema não deve localizar o registro |
+| Passo 2 | Validar o status HTTP retornado | A API deve retornar `404` |
+| Passo 3 | Confirmar integridade da base | Nenhum outro registro deve ser alterado |
+
+**Pós-Condições**  
+- Regra de erro consistente para exclusão inexistente
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-34
+
+**Título**  
+Criar testes funcionais da exclusão de gasto
+
+**Prioridade**  
+Média
+
+**Rastreabilidade**  
+AUT-6 - Excluir gasto existente
+
+**Pré-Condições**  
+- Exclusão implementada
+- Ambiente de testes configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Criar teste para exclusão com sucesso | O teste deve validar retorno `204` |
+| Passo 2 | Criar teste para exclusão de item inexistente | O teste deve validar retorno `404` |
+| Passo 3 | Validar a ausência do item após exclusão | O teste deve confirmar que o registro não pode mais ser consultado |
+
+**Pós-Condições**  
+- Cobertura funcional da exclusão disponível
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-35
+
+**Título**  
+Configurar endpoint da documentação Swagger
+
+**Prioridade**  
+Baixa
+
+**Rastreabilidade**  
+AUT-9 - Acessar documentação Swagger da API
+
+**Pré-Condições**  
+- Swagger integrado ao projeto
+- Servidor da aplicação configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Configurar a rota de acesso à documentação | O endpoint do Swagger deve ser publicado |
+| Passo 2 | Acessar a documentação via navegador | A interface do Swagger deve carregar corretamente |
+| Passo 3 | Validar integração com a aplicação | A publicação da documentação não deve afetar a API |
+
+**Pós-Condições**  
+- Base da documentação Swagger publicada
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-36
+
+**Título**  
+Documentar endpoints de login e gastos
+
+**Prioridade**  
+Baixa
+
+**Rastreabilidade**  
+AUT-9 - Acessar documentação Swagger da API
+
+**Pré-Condições**  
+- Endpoints principais implementados
+- Swagger configurado
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Documentar o endpoint `POST /login` | O endpoint deve aparecer corretamente no Swagger |
+| Passo 2 | Documentar os endpoints de `gastos` | As operações de listagem, criação, consulta, atualização e exclusão devem estar visíveis |
+| Passo 3 | Revisar parâmetros e respostas | A documentação deve refletir o comportamento real da API |
+
+**Pós-Condições**  
+- Swagger cobrindo os principais endpoints do sistema
+
+---
+
+## Caso de Teste
+
+**ID**  
+AUT-37
+
+**Título**  
+Adicionar exemplos de requisição e resposta no Swagger
+
+**Prioridade**  
+Baixa
+
+**Rastreabilidade**  
+AUT-9 - Acessar documentação Swagger da API
+
+**Pré-Condições**  
+- Endpoints já documentados no Swagger
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Adicionar exemplos de payload de entrada | O Swagger deve exibir exemplos de requisição |
+| Passo 2 | Adicionar exemplos de resposta de sucesso | O Swagger deve exibir exemplos de retorno esperado |
+| Passo 3 | Adicionar exemplos de resposta de erro | O Swagger deve exibir exemplos para falhas comuns |
+
+**Pós-Condições**  
+- Documentação mais completa para testes manuais e integração
