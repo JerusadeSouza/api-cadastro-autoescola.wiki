@@ -14,6 +14,12 @@ Disponibilizar documentação Swagger da API
 
 # ***User Stories***
 
+Planos de Teste por User Story
+
+Objetivo Este documento organiza planos de teste funcionais para cada User Story da API de cadastro da autoescola. O foco e validar o comportamento esperado dos endpoints conforme as regras de negocio atualmente implementadas.
+
+Ambiente base API em execução local massa inicial carregada em memoria usuário padrão disponível para autenticação acesso aos endpoints REST e a documentação Swagger
+
 | Id | Cenário | Prioridade | Resultado esperado |
 |---|---|---|---|
 | AUT-2 | Login do usuário | Alta | Permitir autenticação segura do usuário, retornando token para credenciais válidas e mensagens de erro para credenciais inválidas ou ausentes. |
