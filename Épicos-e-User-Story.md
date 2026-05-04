@@ -39,7 +39,7 @@ O sistema deve retornar um token quando as credenciais forem válidas
 O sistema deve retornar erro 401 quando as credenciais forem inválidas
 O sistema deve retornar erro 400 quando username ou password não forem informados
 
-### **User Story 3**
+## **User Story 3**
 
 Resumo: Cadastrar gasto de veículo
 
@@ -53,7 +53,7 @@ Os campos veiculoId, tipo, valor e data devem ser obrigatórios
 O sistema deve gerar um identificador único para o gasto
 O sistema deve retornar o gasto criado com status 201
 
-**User Story 4**
+## **User Story 4**
 
 Resumo: Consultar gasto por identificador
 
@@ -66,7 +66,7 @@ O sistema deve permitir consulta por id
 O sistema deve retornar os dados do gasto quando ele existir
 O sistema deve retornar erro 404 quando o gasto não for encontrado
 
-**User Story 5**
+## **User Story 5**
 
 Resumo: Atualizar gasto existente
 
@@ -80,7 +80,7 @@ A atualização pode ser parcial ou total
 O sistema deve retornar o gasto atualizado com status 200
 O sistema deve retornar erro 404 quando o gasto não existir
 
-**User Story 6**
+## **User Story 6**
 
 Resumo: Excluir gasto existente
 
@@ -93,7 +93,7 @@ O sistema deve permitir excluir um gasto por id
 O sistema deve retornar status 204 quando a exclusão for realizada com sucesso
 O sistema deve retornar erro 404 quando o gasto não existir
 
-**User Story 7**
+## **User Story 7**
 
 Resumo: Listar gastos cadastrados
 
@@ -106,7 +106,7 @@ O sistema deve retornar a lista de gastos cadastrados
 O sistema deve responder com status 200
 O sistema deve retornar uma lista vazia quando não houver registros
 
-**User Story 8**
+## **User Story 8**
 
 Resumo: Filtrar gastos por veículo e tipo
 
@@ -120,7 +120,7 @@ O sistema deve permitir filtro por tipo
 O sistema deve permitir combinar os dois filtros na mesma consulta
 O sistema deve retornar apenas os registros compatíveis com os filtros informados
 
-**User Story 9**
+## **User Story 9**
 
 Resumo: Acessar documentação Swagger da API
 
