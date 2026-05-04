@@ -1,4 +1,4 @@
-# *Épico*
+# ***Épico***
 
 Resumo: Controle de gastos dos veículos da autoescola
 
@@ -12,6 +12,8 @@ Permitir cadastro, consulta, atualização e exclusão de gastos
 Permitir filtros por veículo e tipo de gasto
 Disponibilizar documentação Swagger da API
 
+***User Stories***
+
 | Id | Cenário | Prioridade | Resultado esperado |
 |---|---|---|---|
 | AUT-2 | Login do usuário | Alta | Permitir autenticação segura do usuário, retornando token para credenciais válidas e mensagens de erro para credenciais inválidas ou ausentes. |
@@ -23,7 +25,7 @@ Disponibilizar documentação Swagger da API
 | AUT-8 | Filtro de gastos | Média | Permitir consultar gastos por veículo, por tipo ou pela combinação dos dois critérios, retornando apenas os registros compatíveis. |
 | AUT-9 | Documentação Swagger | Baixa | Disponibilizar documentação da API com endpoints, parâmetros, exemplos de requisição e exemplos de resposta para facilitar testes e integração. |
 
-**User Story 1**
+**User Story 2**
 
 Resumo: Realizar login na aplicação
 
@@ -37,7 +39,7 @@ O sistema deve retornar um token quando as credenciais forem válidas
 O sistema deve retornar erro 401 quando as credenciais forem inválidas
 O sistema deve retornar erro 400 quando username ou password não forem informados
 
-**User Story 2**
+**User Story 3**
 
 Resumo: Cadastrar gasto de veículo
 
@@ -50,19 +52,6 @@ O sistema deve permitir informar veiculoId, tipo, valor, data e descricao
 Os campos veiculoId, tipo, valor e data devem ser obrigatórios
 O sistema deve gerar um identificador único para o gasto
 O sistema deve retornar o gasto criado com status 201
-
-**User Story 3**
-
-Resumo: Listar gastos cadastrados
-
-Descrição:
-Como gestor, quero listar os gastos cadastrados para acompanhar rapidamente os custos registrados.
-
-Critérios de aceite:
-
-O sistema deve retornar a lista de gastos cadastrados
-O sistema deve responder com status 200
-O sistema deve retornar uma lista vazia quando não houver registros
 
 **User Story 4**
 
@@ -106,6 +95,19 @@ O sistema deve retornar erro 404 quando o gasto não existir
 
 **User Story 7**
 
+Resumo: Listar gastos cadastrados
+
+Descrição:
+Como gestor, quero listar os gastos cadastrados para acompanhar rapidamente os custos registrados.
+
+Critérios de aceite:
+
+O sistema deve retornar a lista de gastos cadastrados
+O sistema deve responder com status 200
+O sistema deve retornar uma lista vazia quando não houver registros
+
+**User Story 8**
+
 Resumo: Filtrar gastos por veículo e tipo
 
 Descrição:
@@ -118,7 +120,7 @@ O sistema deve permitir filtro por tipo
 O sistema deve permitir combinar os dois filtros na mesma consulta
 O sistema deve retornar apenas os registros compatíveis com os filtros informados
 
-**User Story 8**
+**User Story 9**
 
 Resumo: Acessar documentação Swagger da API
 
