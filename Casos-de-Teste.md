@@ -286,3 +286,33 @@ exemplos de payload disponiveis ao menos para cadastro
 Os planos de teste acima refletem o comportamento atual da API.
 Como os dados estao em memoria, o ambiente deve ser resetado antes de cada execucao de teste para manter previsibilidade.
 Hoje nao existem testes de autorizacao nos endpoints de gastos, porque a implementacao atual nao exige token nesses endpoints.
+
+## Caso de Teste
+
+**ID**  
+AUT-10
+
+**Título**  
+Implementar endpoint `POST /gastos`
+
+**Prioridade**  
+Alta
+
+**Rastreabilidade**  
+AUT-3 - Cadastrar gasto de veículo
+
+**Pré-Condições**  
+- API em execução
+- Estrutura de rotas disponível
+- Controller de gastos disponível para integração
+- Ambiente preparado para envio de requisições HTTP
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Acessar a configuração de rotas da API | A estrutura de rotas deve estar disponível para inclusão do novo endpoint |
+| Passo 2 | Implementar a rota `POST /gastos` e direcionar a requisição para o controller responsável | O endpoint deve ser criado corretamente e integrado ao fluxo de cadastro de gastos |
+| Passo 3 | Enviar uma requisição válida para o endpoint `POST /gastos` com os dados do gasto | A API deve retornar status `201` e o objeto do gasto criado |
+
+**Pós-Condições**  
+- Endpoint `POST /gastos` disponível para uso
+- Fluxo de cadastro pronto para integração com validações e persistência
