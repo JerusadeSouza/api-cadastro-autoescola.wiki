@@ -12,7 +12,7 @@ Permitir cadastro, consulta, atualização e exclusão de gastos
 Permitir filtros por veículo e tipo de gasto
 Disponibilizar documentação Swagger da API
 
-***User Stories***
+# ***User Stories***
 
 | Id | Cenário | Prioridade | Resultado esperado |
 |---|---|---|---|
