@@ -25,7 +25,7 @@ Disponibilizar documentação Swagger da API
 | AUT-8 | Filtro de gastos | Média | Permitir consultar gastos por veículo, por tipo ou pela combinação dos dois critérios, retornando apenas os registros compatíveis. |
 | AUT-9 | Documentação Swagger | Baixa | Disponibilizar documentação da API com endpoints, parâmetros, exemplos de requisição e exemplos de resposta para facilitar testes e integração. |
 
-**User Story 2**
+## **User Story 2**
 
 Resumo: Realizar login na aplicação
 
@@ -39,7 +39,7 @@ O sistema deve retornar um token quando as credenciais forem válidas
 O sistema deve retornar erro 401 quando as credenciais forem inválidas
 O sistema deve retornar erro 400 quando username ou password não forem informados
 
-**User Story 3**
+### **User Story 3**
 
 Resumo: Cadastrar gasto de veículo
 
