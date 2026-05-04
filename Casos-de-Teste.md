@@ -1,14 +1,16 @@
-**Planos de Teste por User Story**
+## Apresentação das Subtarefas Técnicas
 
-**Objetivo**
-Este documento organiza planos de teste funcionais para cada User Story da API de cadastro da autoescola. O foco e validar o comportamento esperado dos endpoints conforme as regras de negocio atualmente implementadas.
+As subtarefas técnicas `AUT-10` até `AUT-37` foram definidas com o objetivo de detalhar a implementação das user stories do projeto de forma clara, organizada e rastreável. Essa decomposição permite transformar requisitos funcionais em entregas menores, mais objetivas e mais fáceis de planejar, executar, validar e acompanhar ao longo do desenvolvimento.
 
-**Ambiente base**
-API em execucao local
-massa inicial carregada em memoria
-usuario padrao disponivel para autenticacao
-acesso aos endpoints REST e a documentacao Swagger
+O principal objetivo dessas subtarefas é apoiar a construção da API de controle de gastos da autoescola com maior previsibilidade técnica, cobrindo desde a implementação dos endpoints até validações de negócio, persistência em memória, testes funcionais e documentação Swagger. Dessa forma, cada etapa do desenvolvimento passa a ter um escopo bem definido, facilitando tanto a execução pela equipe quanto o monitoramento da evolução no Jira.
 
+Além disso, essa estrutura contribui para garantir maior qualidade do produto final, pois organiza o trabalho em frentes complementares:
+- implementação das rotas e regras de negócio
+- tratamento de cenários de erro
+- validação por testes automatizados
+- documentação para uso e integração da API
+
+Com isso, as subtarefas não apenas orientam a execução técnica, mas também funcionam como base de rastreabilidade entre as necessidades do negócio, as User Stories cadastradas e as entregas realizadas durante o desenvolvimento.
 
 
 ## Caso de Teste
